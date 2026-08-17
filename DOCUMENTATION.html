@@ -140,6 +140,26 @@
     .warning { border-left-color: var(--warn); }
     .note strong { color: var(--good); }
     .warning strong { color: var(--warn); }
+    .review-cta {
+      margin: 1.5rem 0 0;
+      padding: 1.15rem 1.25rem;
+      border: 1px solid #315b7e;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-soft), var(--panel));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+    }
+    .review-cta p { margin: 0; font-size: 1.05rem; }
+    .review-cta a {
+      display: inline-block;
+      margin-left: .2rem;
+      padding: .25rem .55rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #08131f;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .review-cta a:hover { filter: brightness(1.08); }
 
     table {
       width: 100%;
@@ -176,7 +196,7 @@
       #blueprint-api table { table-layout: fixed; }
       #blueprint-api th:first-child, #blueprint-api td:first-child { width: 38%; }
       h2 { break-after: avoid; }
-      pre, table, .note, .warning { break-inside: avoid; }
+      pre, table, .note, .warning, .review-cta { break-inside: avoid; }
     }
   </style>
 </head>
@@ -299,24 +319,6 @@
       <section id="example">
         <h2>Feature example</h2>
         <p>The included map uses <code>ATopDownCameraGameMode</code>, <code>ATopDownCameraShowcaseGameState</code>, <code>ATopDownCameraShowcasePlayerController</code>, and <code>ATopDownCameraShowcaseHUD</code>. The development <code>.uproject</code> opens this map by default in both the editor and a launched game; this host-project convenience is not part of the packaged plugin. The controller applies example-only settings after the active camera is ready. It starts the example in Immediate movement with a 180 cm soft boundary zone, cursor-anchored zoom, and local-hide occlusion enabled. Terrain following and camera collision start disabled so each result can be compared directly. The cursor remains visible, selection and commands are always available, middle-mouse drag rotates, and edge scrolling remains active. The HUD sorts movement and interaction shortcuts vertically at the top left and places seven clickable feature controls in a centered 4-plus-3 bottom grid, including Sound. A setting change slides a large, wrapped explanation down at the top right for five seconds; another change immediately dismisses and replaces it.</p>
-        <table>
-          <thead><tr><th>Example input</th><th>Demonstration</th></tr></thead>
-          <tbody>
-            <tr><td><kbd>WASD</kbd> / <kbd>Q</kbd><kbd>E</kbd> / <kbd>Z</kbd><kbd>X</kbd></td><td>Move / rotate / lower or raise the camera with keys clustered around the left hand.</td></tr>
-            <tr><td>Mouse wheel / middle-mouse drag / viewport edge</td><td>Zoom / rotate while held / pan with the always-visible custom cursor.</td></tr>
-            <tr><td><kbd>Tab</kbd></td><td>Cycle all three tracking modes. Auto Frame follows the tracked center, ignores manual planar camera movement, and fits the group; combine it with <kbd>V</kbd> to compare perspective and orthographic fitting.</td></tr>
-            <tr><td><kbd>B</kbd></td><td>Cycle Circle, Rectangle, Polygon, and the runtime Closed Spline Region. The 48-dash outline resamples every shape.</td></tr>
-            <tr><td><kbd>R</kbd></td><td>Cycle Immediate, Smooth, and Inertial movement.</td></tr>
-            <tr><td><kbd>M</kbd></td><td>Mute or restore all local showcase ambience, footsteps, and feedback sounds.</td></tr>
-            <tr><td><kbd>F</kbd></td><td>Frame every tracked showcase target and keep following the group until WASD or viewport-edge scrolling returns the camera to Manual.</td></tr>
-            <tr><td><kbd>V</kbd></td><td>Toggle Perspective and Orthographic projection.</td></tr>
-            <tr><td><kbd>T</kbd></td><td>Toggle terrain following. Travel to bookmark 2 and move across the steep central dip built directly into the dark ground to make the height response obvious.</td></tr>
-            <tr><td><kbd>C</kbd></td><td>Toggle Spring Arm camera collision, then drive toward either tall wall at the outer ends of the arena to compare boom retraction against the disabled state.</td></tr>
-            <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Travel to Overview, Terrain, or Occlusion bookmarks over 0.9 seconds.</td></tr>
-            <tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Replace that named runtime bookmark with the current view.</td></tr>
-            <tr><td>Left-click / left-drag / right-click</td><td>Select a unit / box-select units / send the selection to separate formation slots. Selected units receive a bright silhouette outline, and <kbd>Shift</kbd> adds to the selection. Command lines and target circles remain visible until arrival.</td></tr>
-          </tbody>
-        </table>
         <p>The removable showcase also includes clearly audible looping ambience, spatial footsteps for moving targets, and separate feedback for toggle changes, hint entry and exit, unit selection, and valid move commands. Press <kbd>M</kbd> to mute or restore the complete local showcase mix. All eight sounds are example content and can be removed without affecting the reusable camera runtime.</p>
         <div class="note"><strong>Polygon versus Spline Region:</strong> Polygon uses the camera actor's explicit local straight-edged vertex list. Spline Region reads an independently placeable Boundary Region actor, so designers can reshape and move the shared region in the level. The current runtime boundary is still piecewise linear between sampled spline points; the Region workflow is chiefly about placeable authoring and reuse.</div>
         <p>The two plateaus, steep connecting slopes, lowered center, dotted boundary geometry, and spline Boundary Region are ordinary serialized actors in the example map. Showcase units sample the terrain height, remain aligned to world up, and stop at Pawn-blocking geometry while roaming or moving to commands. Random patrol points are limited to tagged terrain with a clear direct path, blocked units immediately resume reachable roaming, and commands beyond the arena are pulled back to the last valid terrain point. The old under-foot unit and target discs are intentionally hidden or removed. The removable example controller only changes the dotted outline transforms when the selected boundary shape changes; it does not create or destroy the exhibit geometry at runtime.</p>
@@ -654,8 +656,9 @@ Camera-&gt;FocusActor(TargetActor, 0.75f, true);</code></pre>
           <li>A screenshot of the camera, tracker, boundary, collision, or networking settings involved</li>
         </ul>
         <p>Support and bug reports: <a href="https://discord.com/invite/GKjSWjvEnm">community support</a>.</p>
-        <p>If Top Down Camera has helped your project, please consider leaving an honest review on the <a href="https://www.fab.com/listings/80c89653-e03a-4880-89de-214ef055fe26">Top Down Camera Fab listing</a>.</p>
-        <p>Do not post private project source, credentials, license keys, or confidential assets in a public channel.</p>
+        <div class="review-cta">
+          <p>If Top Down Camera has helped your project, please consider leaving an honest review on the <a href="https://www.fab.com/listings/0fcca9f1-c856-4c49-8d1e-6baadb6184af">Top Down Camera Fab listing</a>.</p>
+        </div>
       </section>
     </main>
   </div>
