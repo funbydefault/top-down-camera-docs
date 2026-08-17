@@ -7,10 +7,10 @@ Public documentation for Top Down Camera, a native Unreal Engine code plugin by 
 ## Current revision
 
 - Documented plugin version: 1.1.0
-- Planned Unreal Engine support: 5.4 through 5.8 on Win64
-- Status: release preparation; package and compatibility validation are still in progress
+- Validated source-snapshot support: Unreal Engine 5.4 through 5.8 on Win64
+- Status: final customer-package nomination remains in progress
 
-The self-contained HTML guide in this repository is mirrored into the plugin package. For an installed release, the packaged offline guide is authoritative. Git tags identify reviewed public documentation revisions.
+This GitHub Pages guide is the sole canonical customer documentation source. Plugin packages do not contain a duplicate local guide. Git tags identify reviewed public documentation revisions.
 
 ## Support
 
