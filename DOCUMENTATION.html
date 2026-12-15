@@ -1,9 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Top Down Camera: Documentation</title>
+  <title>Adaptive Top-Down Camera 1.2 · FunByDefault</title>
   <style>
     :root {
       color-scheme: dark;
@@ -140,26 +140,6 @@
     .warning { border-left-color: var(--warn); }
     .note strong { color: var(--good); }
     .warning strong { color: var(--warn); }
-    .review-cta {
-      margin: 1.5rem 0 0;
-      padding: 1.15rem 1.25rem;
-      border: 1px solid #315b7e;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-soft), var(--panel));
-      box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
-    }
-    .review-cta p { margin: 0; font-size: 1.05rem; }
-    .review-cta a {
-      display: inline-block;
-      margin-left: .2rem;
-      padding: .25rem .55rem;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #08131f;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .review-cta a:hover { filter: brightness(1.08); }
 
     table {
       width: 100%;
@@ -179,6 +159,7 @@
     .checklist { list-style: none; padding-left: 0; }
     .checklist li { position: relative; padding-left: 1.55rem; }
     .checklist li::before { content: "\2713"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
+    .footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 
     @media (max-width: 840px) {
       .layout { display: block; padding: 22px 18px 60px; }
@@ -196,15 +177,61 @@
       #blueprint-api table { table-layout: fixed; }
       #blueprint-api th:first-child, #blueprint-api td:first-child { width: 38%; }
       h2 { break-after: avoid; }
-      pre, table, .note, .warning, .review-cta { break-inside: avoid; }
+      pre, table, .note, .warning { break-inside: avoid; }
     }
   </style>
+<style>.review-callout,.review-cta{padding:1.25rem;border-radius:1rem;background:#edf5ff;color:#12263b;border:1px solid #aac7e6}.review-callout a,.review-cta a{display:inline-block;padding:.5rem 1rem;border-radius:2rem;background:#0759b8;color:white!important}.review-callout a:focus-visible,.review-cta a:focus-visible{outline:3px solid #172035;outline-offset:3px}</style><style>
+.first-steps{max-width:940px;width:calc(100% - 40px);margin:0 auto;padding-top:2rem;overflow-wrap:anywhere;min-width:0}
+.first-steps li+li{margin-top:.65rem}
+.first-steps header{margin-bottom:1.75rem;padding-bottom:1.25rem}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.jump{display:inline-block;font-size:.95rem;margin-bottom:.8rem}
+@media(max-width:680px){html{overflow-wrap:anywhere}code{white-space:normal;overflow-wrap:anywhere}pre code{white-space:pre}pre{max-width:100%;overflow-x:auto}table{max-width:100%;display:block;overflow-x:auto}img{max-width:100%;height:auto}.first-steps{width:calc(100% - 32px);padding-top:1.25rem}.first-steps ol{padding-left:1.4rem}header{flex-wrap:wrap}}
+@media print{.jump{display:none}}
+@media(prefers-reduced-motion:reduce){html,:root{scroll-behavior:auto}}
+</style>
+<style>
+.play-result{margin:1.55rem 0 1.8rem;max-width:51rem}
+.play-result>a:first-child{display:block;position:relative;overflow:hidden;border-radius:.65rem;isolation:isolate}
+.play-result img{display:block;width:100%;height:auto;margin:0;padding:0;border:0}
+.play-result .marker{box-sizing:border-box;position:absolute;border:clamp(2px,.24vw,3px) solid #ffdc72;box-shadow:0 0 0 1px #172129d9,0 0 0 4px #17212942;border-radius:.42rem;pointer-events:none}
+.play-result figcaption{font-size:.96rem;line-height:1.55;margin:.8rem 0 0;max-width:74ch}
+.play-result a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+</style>
 </head>
 <body>
+  <div class="first-steps"><header>
+        <h1>Adaptive Top-Down Camera</h1>
+        <p class="lede">A standalone native top-down camera with responsive pointer controls, movement profiles, terrain and camera collision handling, perspective or orthographic group framing, advanced planar boundaries, smooth saved views, local occlusion options, and an optional shared-focus replication bridge.</p>
+        <div class="meta">
+          <span class="tag">Version 1.2</span>
+          <span class="tag">Unreal Engine</span>
+          <span class="tag">Win64</span>
+          <span class="tag">Code plugin</span>
+          <span class="tag">Enhanced Input</span>
+          <span class="tag">Blueprint-ready</span>
+        </div>
+      <a class="jump" href="#guide-contents">Skip to contents ↓</a></header>
+
+      <section id="quick-start">
+        <h2>Quick Start</h2>
+        <ol>
+          <li>Install the <strong>Top Down Camera</strong> package for your Unreal Engine version and enable it in <strong>Edit &rarr; Plugins</strong>. Restart the editor if prompted.</li>
+          <li>Open a map. In <strong>Place Actors &rarr; All Classes</strong>, place a <strong>Top Down Camera</strong> actor.</li>
+          <li>In the actor's Details panel, enable <strong>Is Active On Begin Play</strong>.</li>
+          <li>Press <strong>Play</strong>. You should see your level from above. Move the camera with the included keyboard, mouse, gamepad or touch controls.</li>
+          <li>Enable only the optional pointer, terrain, collision, boundary, occlusion, or shared-focus behavior that the project needs.</li>
+        </ol>
+<figure class="play-result"><a href="result.png"><img alt="An overhead view of selectable characters with the movement mode shown at the bottom." width="1280" height="720" src="result.png"><span aria-hidden="true" class="marker" style="left:9.844%;top:84.028%;width:20.234%;height:6.806%"></span></a>
+<figcaption><strong>Example in play.</strong> Your view should start above the level. The example labels the starting movement mode as Immediate. Its on-screen controls belong to the example. <a href="result.png">Open full image</a></figcaption></figure>
+        <div class="note"><strong>No project GameMode change is required.</strong> The included GameMode, showcase controller, targets, HUD, and runtime exhibits are used only by the example map.</div>
+        <p>To inspect a working setup, enable <strong>Show Plugin Content</strong> in the Content Browser and open <code>TopDownCamera/Example/Maps/TopDownCamera</code>.</p>
+        <div class="note"><strong>Legacy-safe defaults:</strong> a newly placed reusable camera starts with Immediate movement, a Circle boundary, and optional edge scrolling, drag panning, terrain following, camera collision, cursor-anchored zoom, soft boundaries, and occlusion disabled. The example controller changes some settings only on its example camera so every feature can be tried without changing the reusable defaults.</div>
+      </section></div>
   <div class="layout">
-    <nav aria-label="Documentation sections">
+    <nav id="guide-contents" tabindex="-1" aria-label="Documentation sections">
       <strong>Contents</strong>
-      <a href="#quick-start">Quick start</a>
+      <a href="#quick-start">Quick Start</a>
       <a href="#requirements">Requirements and compatibility</a>
       <a href="#features">What is included</a>
       <a href="#controls">Included controls</a>
@@ -227,48 +254,21 @@
     </nav>
 
     <main>
-      <header>
-        <h1>Top Down Camera</h1>
-        <p class="lede">A standalone native top-down camera with responsive pointer controls, movement profiles, terrain and camera collision handling, perspective or orthographic group framing, advanced planar boundaries, smooth saved views, local occlusion options, and an optional shared-focus replication bridge.</p>
-        <div class="meta">
-          <span class="tag">Version 1.1.0</span>
-          <span class="tag">Unreal Engine 5.4&ndash;5.8</span>
-          <span class="tag">Win64</span>
-          <span class="tag">Code plugin</span>
-          <span class="tag">Enhanced Input</span>
-          <span class="tag">Blueprint-ready</span>
-        </div>
-        
-      </header>
-
-      <section id="quick-start">
-        <h2>Quick start</h2>
-        <ol>
-          <li>Install the <strong>Top Down Camera</strong> package matching Unreal Engine 5.4, 5.5, 5.6, 5.7, or 5.8 and enable it in <strong>Edit &rarr; Plugins</strong>. Restart the editor if prompted.</li>
-          <li>Open a map. In <strong>Place Actors &rarr; All Classes</strong>, place a <strong>Top Down Camera</strong> actor.</li>
-          <li>In the actor's Details panel, enable <strong>Is Active On Begin Play</strong>.</li>
-          <li>Press Play. The included keyboard, mouse, gamepad, and touch controls are assigned automatically.</li>
-          <li>Enable only the optional pointer, terrain, collision, boundary, occlusion, or shared-focus behavior that the project needs.</li>
-        </ol>
-        <div class="note"><strong>No project GameMode change is required.</strong> The included GameMode, showcase controller, targets, HUD, and runtime exhibits are used only by the example map.</div>
-        <p>To inspect a working setup, enable <strong>Show Plugin Content</strong> in the Content Browser and open <code>TopDownCamera/Example/Maps/TopDownCamera</code>.</p>
-        <div class="note"><strong>Legacy-safe defaults:</strong> a newly placed reusable camera starts with Immediate movement, a Circle boundary, and optional edge scrolling, drag panning, terrain following, camera collision, cursor-anchored zoom, soft boundaries, and occlusion disabled. The example controller changes some settings only on its example camera so every feature can be tried without changing the reusable defaults.</div>
-      </section>
+      
 
       <section id="requirements">
         <h2>Requirements and compatibility</h2>
         <table>
           <thead><tr><th>Item</th><th>Supported release surface</th></tr></thead>
           <tbody>
-            <tr><td>Plugin version</td><td>1.1.0</td></tr>
-            <tr><td>Unreal Engine</td><td>5.4 through 5.8 inclusive, supplied as descriptor-pinned packages for each engine version</td></tr>
+            <tr><td>Plugin version</td><td>1.2</td></tr>
+            <tr><td>Unreal Engine</td><td>Install the package for your engine version.</td></tr>
             <tr><td>Target platform</td><td>Windows 64-bit (Win64)</td></tr>
             <tr><td>Required engine plugin</td><td>Enhanced Input, supplied with Unreal Engine</td></tr>
             <tr><td>Delivery type</td><td>Source-included C++ code plugin with included example content</td></tr>
           </tbody>
         </table>
         <p>The runtime has no dependency on another product plugin or on content under a host project's <code>/Game</code> mount. Blueprint-only projects can use the exposed actors, components, structs, properties, functions, and events.</p>
-        <div class="warning"><strong>Release scope:</strong> the current source snapshot passed native validation, blank-project packaging, and runtime tests on Unreal Engine 5.4, 5.5, 5.6, 5.7, and 5.8 for Win64. Final customer-package nomination remains in progress.</div>
       </section>
 
       <section id="features">
@@ -289,7 +289,7 @@
 
       <section id="controls">
         <h2>Included controls</h2>
-        <p>The supplied <code>IMC_TopDownCamera</code> mapping contains <strong>21 key-to-action mappings</strong> across ten replaceable input actions. The table below describes those mappings. Touch gestures are sampled directly by the active camera and do not require a separate UI asset.</p>
+        <p>The supplied <code>IMC_TopDownCamera</code> mapping contains <strong>19 key-to-action mappings</strong> across ten replaceable input actions. The table below describes those mappings. Touch gestures are sampled directly by the active camera and do not require a separate UI asset.</p>
         <table>
           <thead><tr><th>Device</th><th>Input</th><th>Camera action</th></tr></thead>
           <tbody>
@@ -312,16 +312,40 @@
         <p>The supplied four stick-axis mappings include an <strong>18% axial dead zone</strong>. Mouse pitch, mouse yaw, and wheel zoom use the main actions in Delta mode. The separate gamepad overrides are each a <strong>dedicated rate action</strong>; they always use held-rate timing and are independent of the three main action <strong>mode selectors</strong>.</p>
 
         <h3>Reusable pointer controls</h3>
-        <p><strong>Enable Edge Scrolling</strong> samples the pointer inside the configured viewport edge band and combines that normalized direction with keyboard, stick, touch, and External Move Input. In split screen, the edge band, drag fallback scale, and native touch pan/rotate regions use the owning <code>ULocalPlayer</code> view rectangle, including its pixel origin; a pointer or touch in another local player's rectangle does not drive this camera. By default, edge scrolling requires a visible cursor. <strong>Enable Mouse Drag Panning</strong> lets the selected mouse button pull the map beneath the pointer. It first tries exact deprojection against the pivot-height plane and uses a projection-aware screen-to-world fallback when that plane cannot be resolved.</p>
+        <p><strong>Enable Edge Scrolling</strong> samples the pointer inside the configured viewport edge band and combines that direction with keyboard, stick, touch, and External Move Input. By default, it requires a visible cursor.</p>
+        <p><strong>Enable Mouse Drag Panning</strong> lets the selected mouse button pull the map beneath the pointer. It uses exact deprojection against the pivot-height plane, with a projection-aware fallback when that plane cannot be resolved.</p>
+        <p>In split screen, both pointer systems and the native touch regions use the owning <code>ULocalPlayer</code> rectangle. Input inside another local player's rectangle does not drive this camera.</p>
         <p>Both pointer systems are camera features rather than requirements of the showcase controller. They are opt-in so projects can decide when a visible cursor, selection tool, or UI state should own pointer input.</p>
       </section>
 
       <section id="example">
         <h2>Feature example</h2>
-        <p>The included map uses <code>ATopDownCameraGameMode</code>, <code>ATopDownCameraShowcaseGameState</code>, <code>ATopDownCameraShowcasePlayerController</code>, and <code>ATopDownCameraShowcaseHUD</code>. The development <code>.uproject</code> opens this map by default in both the editor and a launched game; this host-project convenience is not part of the packaged plugin. The controller applies example-only settings after the active camera is ready. It starts the example in Immediate movement with a 180 cm soft boundary zone, cursor-anchored zoom, and local-hide occlusion enabled. Terrain following and camera collision start disabled so each result can be compared directly. The cursor remains visible, selection and commands are always available, middle-mouse drag rotates, and edge scrolling remains active. The HUD sorts movement and interaction shortcuts vertically at the top left and places seven clickable feature controls in a centered 4-plus-3 bottom grid, including Sound. A setting change slides a large, wrapped explanation down at the top right for five seconds; another change immediately dismisses and replaces it.</p>
-        <p>The removable showcase also includes clearly audible looping ambience, spatial footsteps for moving targets, and separate feedback for toggle changes, hint entry and exit, unit selection, and valid move commands. Press <kbd>M</kbd> to mute or restore the complete local showcase mix. All eight sounds are example content and can be removed without affecting the reusable camera runtime.</p>
+        <p>The example map uses plugin-native GameMode, GameState, PlayerController, and HUD classes. The development <code>.uproject</code> opens it by default, but that host-project setting is not part of the plugin package.</p>
+        <p>The controller applies example-only settings after the camera is ready: Immediate movement, a 180 cm soft boundary, cursor-anchored zoom, and local-hide occlusion. Terrain following and camera collision start disabled for direct comparison. The visible cursor supports selection and commands, middle-mouse drag rotates, and edge scrolling remains active.</p>
+        <p>The HUD keeps direct camera and selection shortcuts at the top left and seven feature controls in a centered bottom grid. A feature hotkey is shown only on its bottom button, never duplicated in the top-left help. Setting changes show a large five-second explanation at the top right; a newer message replaces the previous one.</p>
+        <table>
+          <thead><tr><th>Example input</th><th>Demonstration</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>WASD</kbd> / <kbd>Q</kbd><kbd>E</kbd> / <kbd>Z</kbd><kbd>X</kbd></td><td>Move / rotate / lower or raise the camera with keys clustered around the left hand.</td></tr>
+            <tr><td>Mouse wheel / middle-mouse drag / viewport edge</td><td>Zoom / rotate while held / pan with the always-visible custom cursor.</td></tr>
+            <tr><td><kbd>Tab</kbd></td><td>Cycle all three tracking modes. Auto Frame follows the tracked center, ignores manual planar camera movement, and fits the group; combine it with <kbd>V</kbd> to compare perspective and orthographic fitting.</td></tr>
+            <tr><td><kbd>B</kbd></td><td>Cycle Circle, Rectangle, Polygon, and the runtime Closed Spline Region. The 48-dash outline resamples every shape.</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Cycle Immediate, Smooth, and Inertial movement.</td></tr>
+            <tr><td><kbd>M</kbd></td><td>Mute or restore all local showcase ambience, footsteps, and feedback sounds.</td></tr>
+            <tr><td><kbd>F</kbd></td><td>Frame every tracked showcase target and keep following the group until WASD or viewport-edge scrolling returns the camera to Manual.</td></tr>
+            <tr><td><kbd>V</kbd></td><td>Toggle Perspective and Orthographic projection.</td></tr>
+            <tr><td><kbd>T</kbd></td><td>Toggle terrain following. Travel to bookmark 2 and move across the steep central dip built directly into the dark ground to make the height response obvious.</td></tr>
+            <tr><td><kbd>C</kbd></td><td>Toggle Spring Arm camera collision, then drive toward either tall wall at the outer ends of the arena to compare boom retraction against the disabled state.</td></tr>
+            <tr><td><kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Travel to Overview, Terrain, or Occlusion bookmarks over 0.9 seconds.</td></tr>
+            <tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd></td><td>Replace that named runtime bookmark with the current view.</td></tr>
+            <tr><td>Left-click / left-drag / right-click</td><td>Select a unit / box-select units / send the selection to separate formation slots. Selected units receive a bright silhouette outline, and <kbd>Shift</kbd> adds to the selection. Command lines and target circles remain visible until arrival.</td></tr>
+          </tbody>
+        </table>
+        <p>The removable showcase includes looping ambience, spatial footsteps, and separate feedback for toggle changes, hints, selection, and valid move commands. Press <kbd>M</kbd> to mute or restore the complete local mix.</p>
+        <p>All eight sounds are example content and can be removed without affecting the reusable camera runtime.</p>
         <div class="note"><strong>Polygon versus Spline Region:</strong> Polygon uses the camera actor's explicit local straight-edged vertex list. Spline Region reads an independently placeable Boundary Region actor, so designers can reshape and move the shared region in the level. The current runtime boundary is still piecewise linear between sampled spline points; the Region workflow is chiefly about placeable authoring and reuse.</div>
-        <p>The two plateaus, steep connecting slopes, lowered center, dotted boundary geometry, and spline Boundary Region are ordinary serialized actors in the example map. Showcase units sample the terrain height, remain aligned to world up, and stop at Pawn-blocking geometry while roaming or moving to commands. Random patrol points are limited to tagged terrain with a clear direct path, blocked units immediately resume reachable roaming, and commands beyond the arena are pulled back to the last valid terrain point. The old under-foot unit and target discs are intentionally hidden or removed. The removable example controller only changes the dotted outline transforms when the selected boundary shape changes; it does not create or destroy the exhibit geometry at runtime.</p>
+        <p>The plateaus, slopes, lowered center, boundary markers, collision walls, and spline Boundary Region are serialized actors in the example map. The dark terrain pieces form the arena surface. Showcase units sample only the terrain height, remain aligned to world up, and stop at Pawn-blocking geometry while roaming or moving to commands. Random patrol points are limited to tagged terrain with a clear direct path, blocked units immediately resume reachable roaming, and commands beyond the arena are pulled back to the last valid terrain point. The old under-foot unit and target discs are intentionally hidden or removed.</p>
+        <p>The removable controller updates only the dotted boundary outline when the shape changes. It does not create or destroy exhibit geometry at runtime.</p>
         <div class="note"><strong>Example versus integration:</strong> the authored exhibits, arena, roaming targets, selection and command example, custom cursor, materials, and Canvas HUD are demonstration content. A normal integration needs only the camera, optional trackers or boundary region, chosen input assets or direct calls, and any optional shared-state component the project's networking design requires.</div>
       </section>
 
@@ -329,7 +353,8 @@
         <h2>Project setup</h2>
 
         <h3>Use the supplied input</h3>
-        <p>Leave <strong>Input Mapping</strong> and the ten action overrides at their supplied defaults. The main mouse X, mouse Y, and mouse-wheel actions use Delta value mode. Separate pitch-rate, yaw-rate, and zoom-rate actions provide frame-rate-independent held input: the supplied preset maps yaw rate to <kbd>Q</kbd>/<kbd>E</kbd> and the right stick, and vertical movement to <kbd>Z</kbd>/<kbd>X</kbd> and the shoulder buttons. Cycle Tracking Mode is a Boolean action. When the camera activates, it adds its mapping to the local player's Enhanced Input subsystem if that context is not already active. On deactivation it removes only the mapping it added.</p>
+        <p>Leave <strong>Input Mapping</strong> and the ten action overrides at their supplied defaults. Mouse X, mouse Y, and mouse-wheel actions use Delta mode. Separate pitch, yaw, and zoom rate actions provide frame-rate-independent held input.</p>
+        <p>The preset maps yaw rate to <kbd>Q</kbd>/<kbd>E</kbd> and the right stick, vertical movement to <kbd>Z</kbd>/<kbd>X</kbd> and the shoulder buttons, and Cycle Tracking Mode to a Boolean action. On activation, the camera adds its mapping only when needed; on deactivation, it removes only the mapping it added.</p>
 
         <h3>Use project input assets</h3>
         <ol>
@@ -373,8 +398,8 @@
             <tr><td><strong>Auto Frame</strong></td><td>On</td><td>On</td></tr>
           </tbody>
         </table>
-        <p>Perspective fitting evaluates the tracked world bounds against the rendered camera rotation, FOV, viewport dimensions, aspect-ratio constraint, and Spring Arm socket offset. Orthographic fitting projects all eight bounds corners onto the rendered view's right and up axes, then selects a width that fits both the horizontal requirement and the vertical requirement multiplied by viewport aspect.</p>
-        <p>Auto Frame owns the planar pivot and the active projection's zoom. It follows the tracked center, ignores keyboard, stick, edge-scroll, drag, and touch planar movement, and clears accumulated planar velocity. If no valid trackers are available, it holds the current pivot instead of accepting manual planar movement. Spring Arm position lag can smooth the automatic movement separately.</p>
+        <p>Perspective fitting evaluates tracked bounds against the rendered camera rotation, FOV, viewport, aspect policy, and Spring Arm socket offset. Orthographic fitting projects all eight bounds corners onto the view axes and selects a width that fits both dimensions.</p>
+        <p>Auto Frame owns the planar pivot and active zoom. It follows the tracked center, ignores manual planar input, and clears accumulated velocity. With no valid trackers, it holds the current pivot. Spring Arm position lag can smooth the result separately.</p>
         <p>Tracker components do not tick. They register on Begin Play and unregister when their owner leaves play.</p>
       </section>
 
@@ -399,10 +424,12 @@
         </table>
 
         <h3>Movement profiles</h3>
-        <p><strong>Immediate</strong> applies requested planar velocity and stops immediately, preserving version 1.0 behavior. <strong>Smooth</strong> moves velocity toward the target using Movement Acceleration and uses Movement Deceleration after release or reversal. <strong>Inertial</strong> accelerates and reverses like Smooth but uses the lower Inertia Deceleration after release. <strong>Get Current Movement Speed</strong> reports the resulting world-space planar speed.</p>
+        <p><strong>Immediate</strong> applies requested planar velocity and stops immediately, preserving version 1.0 behavior. <strong>Smooth</strong> moves toward the target velocity with Movement Acceleration and uses Movement Deceleration after release or reversal.</p>
+        <p><strong>Inertial</strong> accelerates and reverses like Smooth but uses the lower Inertia Deceleration after release. <strong>Get Current Movement Speed</strong> reports the resulting world-space planar speed.</p>
 
         <h3>Terrain following and camera collision</h3>
-        <p>Terrain following runs a line trace or optional sphere sweep downward at the boundary-clamped requested pivot. The final pivot height is the sampled impact height plus Terrain Height Offset plus the user's persistent manual Height Offset. Terrain tracing ignores the camera and registered tracker owners. Tune the trace channel so decorative roofs or units do not become terrain unless that is intended.</p>
+        <p>Terrain following traces downward from the boundary-clamped requested pivot. The final height is the sampled impact plus Terrain Height Offset and the user's persistent manual Height Offset.</p>
+        <p>The trace ignores the camera and registered tracker owners. Choose a channel that does not treat decorative roofs or units as terrain unless that is intended.</p>
         <p>Camera collision is separate. It updates <code>SpringArm.bDoCollisionTest</code>, Probe Size, and Probe Channel from the camera properties, allowing Unreal's Spring Arm to retract the rendered camera around blocking geometry. It does not move the pivot or replace terrain following.</p>
 
         <h3>Projection and zoom ordering</h3>
@@ -432,7 +459,8 @@
             <tr><td><strong>Region</strong></td><td>References a separate, placeable Top Down Camera Boundary Region actor. Use Box Volume for a transformed box footprint or Closed Spline to edit a straight-edged polygon with viewport spline control points.</td></tr>
           </tbody>
         </table>
-        <p><strong>Polygon versus Closed Spline Region:</strong> both use the same straight-edge containment and closest-edge clamping behavior. Polygon is lightweight data owned by one camera and edited as an array. Closed Spline Region is a reusable world actor that can be positioned, rotated, scaled, assigned to a camera, and edited visually through spline control points. Closed Spline still requires at least three non-collinear points; curves and tangents are intentionally ignored. Its authoring components have collision and overlap generation disabled.</p>
+        <p><strong>Polygon versus Closed Spline Region:</strong> both use straight-edge containment and closest-edge clamping. Polygon is a lightweight vertex array owned by one camera. Closed Spline Region is a reusable world actor that can be positioned, transformed, assigned, and edited through spline control points.</p>
+        <p>Closed Spline requires at least three non-collinear points. Curves and tangents are ignored, and its authoring components have collision and overlap generation disabled.</p>
         <p><strong>Boundary Soft Zone Width</strong> defines an inward band. Only velocity moving closer to the hard edge is scaled, from full speed at the inner edge toward Boundary Soft Zone Minimum Speed Scale at the hard edge. Inward and non-approaching movement remains full speed, and the hard clamp still prevents escape. Zero width retains the version 1.0 hard-only result.</p>
       </section>
 
@@ -454,7 +482,9 @@
       <section id="occlusion">
         <h2>Occlusion and roof integration</h2>
         <p>Unreal Engine's renderer already performs visibility and occlusion culling for objects that are hidden behind other surfaces, but that optimization does not make the foreground wall or roof transparent so the player can see a tracked subject. This optional camera feature performs that separate gameplay-facing job.</p>
-        <p>Queries run from the rendered Camera Component to a five-point cross around the followed tracking bounds when following valid targets, or around the Spring Arm pivot otherwise. The cross uses camera-right and camera-up directions, expands to the tracked bounds, and never becomes smaller than Occlusion Target Sample Radius. A component must first block at least Occlusion Minimum Blocking Fraction of those samples. It must then overlap at least Occlusion Minimum Projected Overlap Fraction of its own projected screen bounds with the target sample footprint before the whole component may hide. The default 0.6 screen-space gate keeps a large wall or roof rendered when only a small portion covers the focus; zero disables this second gate. Invalid projections fail conservatively and remain visible. Occlusion Enter Delay and Occlusion Exit Delay add temporal hysteresis to prevent one-query flashes. Registered tracker owners are ignored. Occlusion Probe Radius selects sphere sweeps; zero selects line traces. Occlusion Update Interval can reduce query frequency.</p>
+        <p>Queries run from the rendered Camera Component to a five-point cross around the followed bounds, or around the Spring Arm pivot when no target is followed. The cross follows camera-right and camera-up, expands to the tracked bounds, and never becomes smaller than Occlusion Target Sample Radius.</p>
+        <p>A component qualifies only after it blocks the configured fraction of samples and its projected bounds overlap enough of the target footprint. The default 0.6 overlap gate keeps a large wall or roof visible when only a small portion covers the focus; zero disables that gate. Invalid projections remain visible.</p>
+        <p>Enter and exit delays prevent one-query flashes. Tracker owners are ignored. Occlusion Probe Radius chooses sphere sweeps or line traces, and Occlusion Update Interval controls query frequency.</p>
         <table>
           <thead><tr><th>Mode</th><th>Behavior</th></tr></thead>
           <tbody>
@@ -468,7 +498,8 @@
 
       <section id="shared-focus">
         <h2>Optional shared-focus replication bridge</h2>
-        <p><code>UTopDownCameraSharedStateComponent</code> is an optional component for deliberate presentation intent such as co-op pings, spectator cues, or a director asking clients to look at a location. <code>FTopDownCameraSharedFocusState</code> contains a network-quantized fallback location, an optional focus actor, tracking mode, optional perspective zoom, optional orthographic width, and a server-assigned revision.</p>
+        <p><code>UTopDownCameraSharedStateComponent</code> transports deliberate presentation intent such as co-op pings, spectator cues, or director-controlled focus.</p>
+        <p><code>FTopDownCameraSharedFocusState</code> contains a network-quantized fallback location, optional focus actor, tracking mode, optional perspective zoom or orthographic width, and a server-assigned revision.</p>
         <table>
           <thead><tr><th>Operation</th><th>Authority boundary</th></tr></thead>
           <tbody>
@@ -479,10 +510,12 @@
             <tr><td><strong>Set Local Camera / Auto Apply</strong></td><td>Stores a transient, non-replicated local reference for optional automatic application. Assigning a different valid camera also applies the newest state already accepted, so late local camera discovery does not miss a revision.</td></tr>
           </tbody>
         </table>
-        <div class="warning"><strong>This component is not an RPC, permission system, or complete multiplayer camera solution.</strong> The project must route requests through an appropriately client-owned RPC, validate team/role/rate permissions on the server, and publish on an authoritative replicated owner that is relevant to intended recipients. A replicated component cannot overcome a non-replicated or owner-only actor. An optional Focus Actor also needs the project's normal actor replication and relevancy; otherwise clients use the fallback location.</div>
+        <div class="warning"><strong>This component is not an RPC, permission system, or complete multiplayer camera solution.</strong> Route requests through an appropriately client-owned RPC, validate team, role, and rate permissions on the server, and publish from an authoritative replicated owner visible to intended recipients. The optional Focus Actor also needs normal actor replication and relevancy; otherwise clients use the fallback location.</div>
         <h3>Included cross-player transport example</h3>
-        <p><code>ATopDownCameraShowcaseGameState</code> is the example's replicated, always-relevant owner for one Shared State component. The example GameMode selects it without requiring a map edit. Each local showcase controller resolves that component from Game State and assigns only its own transient local camera; a dedicated server can validate and publish focus without constructing or retaining any local camera.</p>
-        <p>The removable transport implementation remains available in the example source, but the solo showcase deliberately assigns no Share or Apply hotkey because its replicated result is not legible in a one-player demonstration. An integration can capture focus locally, broadcast the reusable <strong>On Shared Focus Requested</strong> delegate, and call the owning Player Controller's reliable <code>Server Request Shared Focus</code> RPC. The server allows at most one transport attempt per controller every 0.5 seconds, rejects non-finite data, limits each fallback-location coordinate to &plusmn;1,000,000 cm, limits requested perspective zoom and orthographic width to 100,000 cm, accepts only a <code>Top Down Camera Showcase Target</code> from the same server world or no actor, clears the untrusted client revision, and then publishes through the authoritative Game State component. If a non-replicated showcase target reference is unavailable on the server, the policy clears that actor request and preserves its quantized fallback location.</p>
+        <p><code>ATopDownCameraShowcaseGameState</code> is the example's replicated, always-relevant owner for one Shared State component. The example GameMode selects it without a map edit.</p>
+        <p>Each local controller resolves the component from Game State and assigns only its transient local camera. A dedicated server can validate and publish focus without constructing or retaining a camera.</p>
+        <p>The removable transport stays in the example source, but the solo showcase has no Share or Apply hotkey because the replicated result is not useful in a one-player demo. An integration can capture focus, broadcast <strong>On Shared Focus Requested</strong>, and call the owning Player Controller's reliable <code>Server Request Shared Focus</code> RPC.</p>
+        <p>The example server accepts at most one transport attempt per controller every 0.5 seconds. It rejects non-finite or out-of-range values, accepts only a same-world showcase target or no actor, clears the client revision, and publishes through the authoritative Game State component. If the actor reference is unavailable, it preserves the quantized fallback location.</p>
         <div class="warning"><strong>The server policy is deliberately permissive example code, not production authorization.</strong> It proves an owned request route, bounded validation, rate limiting, authoritative publication, and all-player relevance. Replace it with the project's team membership, roles, cooldowns, spatial rules, logging, and abuse response. Reliable RPC rate limiting controls accepted work but does not make untrusted reliable-message flooding harmless.</div>
         <p>A Focus Actor still follows normal Unreal actor reference replication and relevancy. If it is unavailable on a receiving client, the network-quantized fallback location remains usable. The Game State transport does not replicate local camera transforms, input, view targets, bookmarks, or unit commands.</p>
       </section>
@@ -510,7 +543,7 @@
             <tr><td><code>Capture View State</code> / <code>Apply View State</code></td><td>Read or immediately restore camera value state.</td></tr>
             <tr><td><code>Travel To View State</code> / <code>Cancel Camera Travel</code> / <code>Is Camera Traveling</code></td><td>Start, stop, or query smooth travel; inactive cameras apply destinations immediately.</td></tr>
             <tr><td><code>Focus Location</code> / <code>Focus Actor</code></td><td>Travel to a location or optionally frame actor bounds.</td></tr>
-            <tr><td><code>Save Current View</code> / <code>Recall Saved View</code> / <code>Remove Saved View</code> / <code>Get Saved View Names</code></td><td>Manage the instance's named bookmark array.</td></tr>
+            <tr><td><code>Save Current View</code> / <code>Recall Saved View</code> / <code>Remove Saved View</code> / <code>Get Saved View Names</code></td><td>Save a view by name, then recall it with the same name. Recall keeps its destination if a cancellation event removes the bookmark. If recall returns false, check the name and save the view again with valid angles and zoom. The current trip continues.</td></tr>
             <tr><td><code>Set Projection Mode</code> / <code>Toggle Projection Mode</code></td><td>Select Perspective or Orthographic.</td></tr>
             <tr><td><code>Get Desired Location</code></td><td>Override or inspect the next movement/tracking target before boundary and terrain handling.</td></tr>
             <tr><td><code>On Camera Activated</code> / <code>On Camera Deactivated</code></td><td>Observe local view ownership.</td></tr>
@@ -599,17 +632,17 @@ Camera-&gt;FocusActor(TargetActor, 0.75f, true);</code></pre>
           <li>The removable showcase targets tick only while roaming, waiting, or moving. Showcase movement is disabled on a dedicated server.</li>
         </ul>
         <p>When tracking is enabled, the active camera reads bounds from every enabled registered target on each camera update. No universal target-count limit is advertised because actor complexity and frame budget differ. Profile representative scenes; for very large groups, override Calculate Tracking Bounds and publish cached or rate-limited bounds.</p>
-        <p>The camera actor, local input, view target, pointer state, bookmarks, travel, terrain sample, occlusion ownership, and tracker registration are not replicated by default. Run presentation control on each owning client. The optional shared component replicates only explicitly published focus intent and still depends on the owning actor's replication and relevancy. The included example satisfies that owner requirement with its always-relevant Game State; a component placed on an owner-only Player Controller would not reach unrelated clients.</p>
+        <p>The camera actor, local input, view target, pointer state, bookmarks, travel, terrain sample, occlusion ownership, and tracker registration are not replicated. Run presentation control on each owning client.</p>
+        <p>The optional shared component replicates only published focus intent and still depends on its owner's replication and relevancy. The example uses an always-relevant Game State; a component on an owner-only Player Controller would not reach unrelated clients.</p>
       </section>
 
       <section id="limitations">
         <h2>Known limitations</h2>
         <ul>
-          <li>The validated release surface is Unreal Engine 5.4 through 5.8 inclusive on Win64; other engine versions and platforms are not claimed.</li>
           <li>Boundaries are planar. Polygon and Closed Spline edges are straight, and Region Box Volume Z extent does not constrain camera height.</li>
           <li>Terrain following and occlusion rely on project collision-channel responses; they do not classify semantic terrain or roofs automatically.</li>
           <li>Hide For Local Player is binary visibility. Arbitrary material fading is not included; Notify Only exposes the integration event.</li>
-          <li>Spring Arm collision protects the rendered camera, not the pivot or general gameplay navigation. The removable showcase units separately stop at Pawn-blocking geometry but do not find a path around it.</li>
+          <li>Spring Arm collision protects the rendered camera, not the pivot or general gameplay navigation. The removable showcase units separately stop at Pawn-blocking geometry, but do not find a path around it.</li>
           <li>Runtime bookmarks are not automatically written to SaveGame.</li>
           <li>The reusable shared-focus component supplies state, revision filtering, replication, and local application helpers; it does not itself supply an RPC or authorization policy. The removable showcase adds an owned reliable RPC, basic bounds and actor validation, a 0.5-second per-controller limit, and an always-relevant Game State owner, but intentionally does not define production team rules, roles, logging, abuse response, or Focus Actor relevancy.</li>
           <li>The included always-on selection and command surface is a removable planar example. It does not provide navigation-mesh pathfinding, obstacle avoidance, advanced formations, combat, behavior trees, or replicated unit commands.</li>
@@ -623,7 +656,7 @@ Camera-&gt;FocusActor(TargetActor, 0.75f, true);</code></pre>
         <p>When a public Blueprint or C++ API must be replaced, the old API will normally remain deprecated for at least one published minor release with a documented replacement. Removal is reserved for a major release unless an Unreal Engine incompatibility, security issue, or data-safety defect requires earlier action.</p>
         <p>Back up the project and commit source control before changing plugin versions. Changes to saved properties, configuration keys, reflected names, or asset paths require release-specific migration notes and an automated compatibility test where Unreal supports one.</p>
 
-        <h3>Migrating from 1.0.0 to 1.1.0</h3>
+        <h3>Migrating from 1.0 to 1.1</h3>
         <ul>
           <li>Existing Circle and Rectangle enum values and properties are preserved. Circle remains the default.</li>
           <li>Immediate movement preserves the prior direct response. New acceleration and inertia profiles are optional.</li>
@@ -634,26 +667,32 @@ Camera-&gt;FocusActor(TargetActor, 0.75f, true);</code></pre>
           <li>The example controller intentionally starts in Immediate movement while enabling a soft zone and pointer-anchored zoom on the example camera. Its feature exhibits and Boundary Region are serialized in the map, and those example settings do not change reusable class defaults.</li>
           <li>The example no longer gates selection behind an RTS mode. <code>Is Rts Command Mode</code> remains as a deprecated always-true compatibility query, and <code>Toggle Rts Command Mode</code> remains as a deprecated no-op so existing example integrations compile.</li>
         </ul>
-        <div class="note"><strong>First release:</strong> version 1.0.0 has no earlier public Top Down Camera release or customer data format to migrate. It intentionally ships without legacy redirects. Version 1.1.0 retains its public names and compatibility defaults while adding optional functionality.</div>
 
         <h3>Changelog</h3>
         <table>
           <thead><tr><th>Version</th><th>Summary</th></tr></thead>
           <tbody>
-            <tr><td>1.1.0</td><td>Added reusable edge scrolling and mouse-drag panning; Smooth and Inertial movement profiles; terrain-height following and Spring Arm camera collision; pointer-anchored perspective and orthographic zoom; Polygon, Box Volume, and Closed Spline Region boundaries with soft approach zones; orthographic tracker fitting; serializable view states, named bookmarks, focus commands, and cancellable smooth travel; five-point occlusion coverage sampling, conservative projected-overlap qualification, and temporal hysteresis; an optional replicated shared-focus state bridge plus a removable Game State and owned-RPC transport example; an always-visible custom cursor; always-on selection and commands; terrain-grounded roaming units that remain upright and stop at Pawn-blocking walls; a vertical top-left shortcut legend; a centered seven-button HUD with Collision on <kbd>C</kbd>, no Occlusion control, a clickable <kbd>M</kbd> Sound tile, and larger animated five-second explanations; and eight CC0 showcase sounds for ambience, footsteps, UI, selection, and commands. Rebuilt the authored arena around integrated dark terrain slopes, fully realtime daylight and fill lighting, no under-foot target discs, and no oversized standalone exhibit geometry. Added descriptor-pinned Win64 package support for Unreal Engine 5.4 through 5.8 inclusive.</td></tr>
-            <tr><td>1.0.0</td><td>Initial native C++ product version with movement, responsive delta rotation, zoom, bounded vertical rig movement, weighted tracking, four cycleable tracking modes, perspective group fitting, activation handoff, circle and rectangle boundaries, keyboard/mouse, gamepad and touch camera controls, plus a removable random-waypoint RTS command example with forgiving full-body selection, retained WASD/left-stick/wheel camera control, cursor-edge scrolling, and command-line/target-circle feedback.</td></tr>
+            <tr><td>1.2</td><td>Recalling a saved view keeps its destination even if a cancellation event removes the bookmark. A broken view no longer interrupts a trip in progress. In the example map, press V to switch to orthographic view. The camera now keeps a similar starting scale in both views. Your own camera settings stay the same.</td></tr>
+            <tr><td>1.1</td><td>Added reusable edge scrolling and mouse-drag panning; Smooth and Inertial movement profiles; terrain-height following and Spring Arm camera collision; pointer-anchored perspective and orthographic zoom; Polygon, Box Volume, and Closed Spline Region boundaries with soft approach zones; orthographic tracker fitting; serializable view states, named bookmarks, focus commands, and cancellable smooth travel; five-point occlusion coverage sampling, conservative projected-overlap qualification, and temporal hysteresis; an optional replicated shared-focus state bridge plus a removable Game State and owned-RPC transport example; an always-visible custom cursor; always-on selection and commands; terrain-grounded roaming units that remain upright and stop at Pawn-blocking walls; a vertical top-left shortcut legend; a centered seven-button HUD with Collision on <kbd>C</kbd>, no Occlusion control, a clickable <kbd>M</kbd> Sound tile, and larger animated five-second explanations; and eight CC0 showcase sounds for ambience, footsteps, UI, selection, and commands. Rebuilt the authored arena around integrated dark terrain slopes, fully realtime daylight and fill lighting, no under-foot target discs, and no oversized standalone exhibit geometry. Added descriptor-pinned Win64 package support for Unreal Engine 5.4 through 5.8 inclusive.</td></tr>
+            <tr><td>1.0</td><td>Initial native C++ product version with movement, responsive delta rotation, zoom, bounded vertical rig movement, weighted tracking, four cycleable tracking modes, perspective group fitting, activation handoff, circle and rectangle boundaries, keyboard/mouse, gamepad and touch camera controls, plus a removable random-waypoint RTS command example with forgiving full-body selection, retained WASD/left-stick/wheel camera control, cursor-edge scrolling, and command-line/target-circle feedback.</td></tr>
           </tbody>
         </table>
       </section>
 
       <section id="support">
         <h2>Support</h2>
+        <p>Before requesting help, reproduce the issue in the included example map or a small test map when possible. Include:</p>
+        <ul>
+          <li>Unreal Engine version and Top Down Camera plugin version</li>
+          <li>Steps that reproduce the problem</li>
+          <li>Relevant Output Log warnings or errors</li>
+          <li>A screenshot of the camera, tracker, boundary, collision, or networking settings involved</li>
+        </ul>
         <p>Support and bug reports: <a href="https://discord.com/invite/GKjSWjvEnm">community support</a>.</p>
-        <div class="review-cta">
-          <p>If Top Down Camera has helped your project, please consider leaving an honest review on the <a href="https://www.fab.com/listings/0fcca9f1-c856-4c49-8d1e-6baadb6184af">Top Down Camera Fab listing</a>.</p>
-        </div>
+        <p>Do not post private project source, credentials, license keys, or confidential assets in a public channel.</p>
       </section>
-    </main>
+    <aside class="review-callout"><p>If Adaptive Top-Down Camera helps your project, consider an honest review on the <a href="https://www.fab.com/listings/0fcca9f1-c856-4c49-8d1e-6baadb6184af"><strong>Adaptive Top-Down Camera Fab listing</strong></a>.</p></aside>
+</main>
   </div>
 </body>
 </html>
